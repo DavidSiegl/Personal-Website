@@ -575,13 +575,13 @@
 
       <div class="prose">
         <p>
-          Auf der Agent-Box laufen keine einzelnen Chat-Sitzungen, sondern ein Workflow mit
+          Auf der Agent-Box laufen keine einzelnen Chat-Sessions, sondern ein Workflow mit
           getrennten Rollen, gesteuert vom
           <a href="https://github.com/DavidSiegl/octoflow-ai" target="_blank" rel="noopener noreferrer">octoflow-ai</a>,
           einem eigenen Projekt. Ein Spec Collector befragt mich zur Aufgabe und schreibt eine
           Spezifikation, ein Builder setzt sie auf einem eigenen Branch um, und ein Reviewer
-          prüft das Ergebnis in einer frischen Sitzung gegen die Spezifikation und schickt es
-          bei Bedarf zurück. Jede Rolle ist eine eigene Agent-Sitzung in einem herdr-Pane:
+          prüft das Ergebnis in einer frischen Session gegen die Spezifikation und schickt es
+          bei Bedarf zurück. Jede Rolle ist eine eigene Agent-Session in einem herdr-Pane:
           Keine bewertet ihre eigene Arbeit, und ich kann jeder zusehen oder eingreifen. Die
           Rollen müssen nicht einmal im selben Coding-Agent laufen: Neben Claude Code läuft auf der
           Box <a href="https://github.com/badlogic/pi-mono" target="_blank" rel="noopener noreferrer">pi</a>,
@@ -621,7 +621,7 @@
         <div class="diagram__scroll">
           <svg viewBox="0 0 900 386" role="img" aria-labelledby="d5-title d5-desc">
             <title id="d5-title">Agent-Box und ihre Grenzen</title>
-            <desc id="d5-desc">In der VM agentbox0 auf der Agent-Box laufen die Rollen von octoflow-ai als getrennte Sitzungen von Claude Code oder pi in einem herdr-Workspace: Spec Collector, Builder und Reviewer, der Änderungen an den Builder zurückschicken kann. Daneben laufen ein Jenkins-Agent für die Builds der Agents als eingeschränkter Container und der Nutzer agent ohne docker-Gruppe. Die Firewall auf der Bridge des Proxmox-Hosts lässt die VM ins Internet über HTTP, HTTPS, SSH und NTP, im Heimnetz nur zu Jenkins auf Port 8084 auf der CI-VM cicdbox0 sowie zum DNS des Routers. Verbindungen ins restliche Heimnetz, also zu Proxmox-Hosts, NAS, Raspberry Pi und Router-Oberfläche, verwirft die Firewall.</desc>
+            <desc id="d5-desc">In der VM agentbox0 auf der Agent-Box laufen die Rollen von octoflow-ai als getrennte Sessions von Claude Code oder pi in einem herdr-Workspace: Spec Collector, Builder und Reviewer, der Änderungen an den Builder zurückschicken kann. Daneben laufen ein Jenkins-Agent für die Builds der Agents als eingeschränkter Container und der Nutzer agent ohne docker-Gruppe. Die Firewall auf der Bridge des Proxmox-Hosts lässt die VM ins Internet über HTTP, HTTPS, SSH und NTP, im Heimnetz nur zu Jenkins auf Port 8084 auf der CI-VM cicdbox0 sowie zum DNS des Routers. Verbindungen ins restliche Heimnetz, also zu Proxmox-Hosts, NAS, Raspberry Pi und Router-Oberfläche, verwirft die Firewall.</desc>
 
             <rect class="d-group" x="16" y="20" width="470" height="346" rx="14"/>
             <text class="d-group-title" x="32" y="46">Agent-Box <tspan class="d-mono">· Proxmox</tspan></text>
@@ -680,7 +680,7 @@
           </svg>
         </div>
         <figcaption>
-          Die Rollen laufen als getrennte Sitzungen in herdr. Nach außen darf die VM auf Web,
+          Die Rollen laufen als getrennte Sessions in herdr. Nach außen darf die VM auf Web,
           SSH und NTP, ins Heimnetz führt nur der Weg zu Jenkins; DNS am Router ist der
           Übersicht halber weggelassen.
         </figcaption>
