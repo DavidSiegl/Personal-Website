@@ -436,7 +436,7 @@
 
       <figure class="diagram">
         <div class="diagram__scroll">
-          <svg viewBox="0 0 900 350" role="img" aria-labelledby="d3-title d3-desc">
+          <svg viewBox="0 0 900 370" role="img" aria-labelledby="d3-title d3-desc">
             <title id="d3-title">Deployment-Pipeline</title>
             <desc id="d3-desc">Renovate und eigene Commits landen auf dem main-Branch bei GitHub. Ein Webhook startet Jenkins auf der CI-VM cicdbox0. Die Pipeline läuft durch Checkout, Lint mit Compose-Prüfung und MegaLinter, Test, Sync, Secrets, Änderungen erkennen und Deploy; Deploy rollt per SSH nur die geänderten Stacks auf dem Raspberry Pi, dem NAS, cicdbox0 und agentbox0 aus. Nach einem erfolgreichen Deploy baut ein eigener Job, jenkins-upgrade, Jenkins selbst neu und rollt es mit Snapshot und automatischem Rollback aus.</desc>
 
@@ -467,69 +467,69 @@
             <path class="d-edge" d="M660 79 H720" marker-end="url(#arrow)"/>
             <text class="d-edge-label" x="690" y="70" text-anchor="middle">danach</text>
 
-            <path class="d-edge d-edge--accent" d="M565 105 V132 H73 V160" marker-end="url(#arrow-accent)"/>
+            <path class="d-edge d-edge--accent" d="M565 105 V158 H73 V180" marker-end="url(#arrow-accent)"/>
 
             <!-- Stages: x = 16 + i * 126 -->
-            <rect class="d-box" x="16" y="160" width="114" height="64" rx="9"/>
-            <text class="d-title" x="73" y="188" text-anchor="middle">Checkout</text>
-            <text class="d-sub" x="73" y="206" text-anchor="middle">Commit festlegen</text>
+            <rect class="d-box" x="16" y="180" width="114" height="64" rx="9"/>
+            <text class="d-title" x="73" y="208" text-anchor="middle">Checkout</text>
+            <text class="d-sub" x="73" y="226" text-anchor="middle">Commit festlegen</text>
 
-            <rect class="d-box" x="142" y="160" width="114" height="64" rx="9"/>
-            <text class="d-title" x="199" y="188" text-anchor="middle">Lint</text>
-            <text class="d-sub" x="199" y="206" text-anchor="middle">compose · Linter</text>
+            <rect class="d-box" x="142" y="180" width="114" height="64" rx="9"/>
+            <text class="d-title" x="199" y="208" text-anchor="middle">Lint</text>
+            <text class="d-sub" x="199" y="226" text-anchor="middle">compose · Linter</text>
 
-            <rect class="d-box" x="268" y="160" width="114" height="64" rx="9"/>
-            <text class="d-title" x="325" y="188" text-anchor="middle">Test</text>
-            <text class="d-sub" x="325" y="206" text-anchor="middle">bats · unittest</text>
+            <rect class="d-box" x="268" y="180" width="114" height="64" rx="9"/>
+            <text class="d-title" x="325" y="208" text-anchor="middle">Test</text>
+            <text class="d-sub" x="325" y="226" text-anchor="middle">bats · unittest</text>
 
-            <rect class="d-box" x="394" y="160" width="114" height="64" rx="9"/>
-            <text class="d-title" x="451" y="188" text-anchor="middle">Sync</text>
-            <text class="d-sub" x="451" y="206" text-anchor="middle">rsync → Hosts</text>
+            <rect class="d-box" x="394" y="180" width="114" height="64" rx="9"/>
+            <text class="d-title" x="451" y="208" text-anchor="middle">Sync</text>
+            <text class="d-sub" x="451" y="226" text-anchor="middle">rsync → Hosts</text>
 
-            <rect class="d-box" x="520" y="160" width="114" height="64" rx="9"/>
-            <text class="d-title" x="577" y="188" text-anchor="middle">Secrets</text>
-            <text class="d-sub" x="577" y="206" text-anchor="middle">.env schreiben</text>
+            <rect class="d-box" x="520" y="180" width="114" height="64" rx="9"/>
+            <text class="d-title" x="577" y="208" text-anchor="middle">Secrets</text>
+            <text class="d-sub" x="577" y="226" text-anchor="middle">.env schreiben</text>
 
-            <rect class="d-box" x="646" y="160" width="114" height="64" rx="9"/>
-            <text class="d-title" x="703" y="188" text-anchor="middle">Änderungen</text>
-            <text class="d-sub" x="703" y="206" text-anchor="middle">seit letztem OK</text>
+            <rect class="d-box" x="646" y="180" width="114" height="64" rx="9"/>
+            <text class="d-title" x="703" y="208" text-anchor="middle">Änderungen</text>
+            <text class="d-sub" x="703" y="226" text-anchor="middle">seit letztem OK</text>
 
-            <rect class="d-box d-box--accent" x="772" y="160" width="114" height="64" rx="9"/>
-            <text class="d-title" x="829" y="188" text-anchor="middle">Deploy</text>
-            <text class="d-sub" x="829" y="206" text-anchor="middle">up · verify</text>
+            <rect class="d-box d-box--accent" x="772" y="180" width="114" height="64" rx="9"/>
+            <text class="d-title" x="829" y="208" text-anchor="middle">Deploy</text>
+            <text class="d-sub" x="829" y="226" text-anchor="middle">up · verify</text>
 
-            <path class="d-edge" d="M130 192 H142" marker-end="url(#arrow)"/>
-            <path class="d-edge" d="M256 192 H268" marker-end="url(#arrow)"/>
-            <path class="d-edge" d="M382 192 H394" marker-end="url(#arrow)"/>
-            <path class="d-edge" d="M508 192 H520" marker-end="url(#arrow)"/>
-            <path class="d-edge" d="M634 192 H646" marker-end="url(#arrow)"/>
-            <path class="d-edge" d="M760 192 H772" marker-end="url(#arrow)"/>
+            <path class="d-edge" d="M130 212 H142" marker-end="url(#arrow)"/>
+            <path class="d-edge" d="M256 212 H268" marker-end="url(#arrow)"/>
+            <path class="d-edge" d="M382 212 H394" marker-end="url(#arrow)"/>
+            <path class="d-edge" d="M508 212 H520" marker-end="url(#arrow)"/>
+            <path class="d-edge" d="M634 212 H646" marker-end="url(#arrow)"/>
+            <path class="d-edge" d="M760 212 H772" marker-end="url(#arrow)"/>
 
             <!-- Deploy targets: x = 364 + i * 132 -->
-            <rect class="d-group" x="364" y="278" width="122" height="56" rx="10"/>
-            <text class="d-title" x="425" y="302" text-anchor="middle">Raspberry Pi</text>
-            <text class="d-sub" x="425" y="320" text-anchor="middle">Edge-Knoten</text>
+            <rect class="d-group" x="364" y="298" width="122" height="56" rx="10"/>
+            <text class="d-title" x="425" y="322" text-anchor="middle">Raspberry Pi</text>
+            <text class="d-sub" x="425" y="340" text-anchor="middle">Edge-Knoten</text>
 
-            <rect class="d-group" x="496" y="278" width="122" height="56" rx="10"/>
-            <text class="d-title" x="557" y="302" text-anchor="middle">NAS</text>
-            <text class="d-sub" x="557" y="320" text-anchor="middle">Dienste</text>
+            <rect class="d-group" x="496" y="298" width="122" height="56" rx="10"/>
+            <text class="d-title" x="557" y="322" text-anchor="middle">NAS</text>
+            <text class="d-sub" x="557" y="340" text-anchor="middle">Dienste</text>
 
-            <rect class="d-group" x="628" y="278" width="122" height="56" rx="10"/>
-            <text class="d-title" x="689" y="302" text-anchor="middle">cicdbox0</text>
-            <text class="d-sub" x="689" y="320" text-anchor="middle">Exporter</text>
+            <rect class="d-group" x="628" y="298" width="122" height="56" rx="10"/>
+            <text class="d-title" x="689" y="322" text-anchor="middle">cicdbox0</text>
+            <text class="d-sub" x="689" y="340" text-anchor="middle">Exporter</text>
 
-            <rect class="d-group" x="760" y="278" width="122" height="56" rx="10"/>
-            <text class="d-title" x="821" y="302" text-anchor="middle">agentbox0</text>
-            <text class="d-sub" x="821" y="320" text-anchor="middle">Jenkins-Agent</text>
+            <rect class="d-group" x="760" y="298" width="122" height="56" rx="10"/>
+            <text class="d-title" x="821" y="322" text-anchor="middle">agentbox0</text>
+            <text class="d-sub" x="821" y="340" text-anchor="middle">Jenkins-Agent</text>
 
-            <path class="d-edge d-edge--accent" d="M829 224 V250 H425 V278" marker-end="url(#arrow-accent)"/>
-            <path class="d-edge d-edge--accent" d="M557 250 V278" marker-end="url(#arrow-accent)"/>
-            <path class="d-edge d-edge--accent" d="M689 250 V278" marker-end="url(#arrow-accent)"/>
-            <path class="d-edge d-edge--accent" d="M821 250 V278" marker-end="url(#arrow-accent)"/>
-            <text class="d-edge-label" x="623" y="243" text-anchor="middle">SSH · docker compose · nur geänderte Stacks</text>
+            <path class="d-edge d-edge--accent" d="M829 244 V270 H425 V298" marker-end="url(#arrow-accent)"/>
+            <path class="d-edge d-edge--accent" d="M557 270 V298" marker-end="url(#arrow-accent)"/>
+            <path class="d-edge d-edge--accent" d="M689 270 V298" marker-end="url(#arrow-accent)"/>
+            <path class="d-edge d-edge--accent" d="M821 270 V298" marker-end="url(#arrow-accent)"/>
+            <text class="d-edge-label" x="623" y="263" text-anchor="middle">SSH · docker compose · nur geänderte Stacks</text>
 
-            <text class="d-note" x="16" y="286">Mail nur bei failure und fixed.</text>
-            <text class="d-note" x="16" y="304">Ein leeres Postfach heißt, nichts ist kaputt.</text>
+            <text class="d-note" x="16" y="306">Mail nur bei failure und fixed.</text>
+            <text class="d-note" x="16" y="324">Ein leeres Postfach heißt, nichts ist kaputt.</text>
           </svg>
         </div>
         <figcaption>
