@@ -472,7 +472,7 @@
             <!-- Stages: x = 16 + i * 126 -->
             <rect class="d-box" x="16" y="160" width="114" height="64" rx="9"/>
             <text class="d-title" x="73" y="188" text-anchor="middle">Checkout</text>
-            <text class="d-sub" x="73" y="206" text-anchor="middle">Commit fixieren</text>
+            <text class="d-sub" x="73" y="206" text-anchor="middle">Commit festlegen</text>
 
             <rect class="d-box" x="142" y="160" width="114" height="64" rx="9"/>
             <text class="d-title" x="199" y="188" text-anchor="middle">Lint</text>
@@ -555,7 +555,7 @@
             Ein Job kann den Controller, auf dem er läuft, nicht neu starten. Er übergibt
             deshalb zuletzt an ein Skript auf cicdbox0: Jenkins stoppen, <code>jenkins_home</code>
             sichern, neue Images umtaggen, starten und Login, Plugins und beide Agents prüfen.
-            Scheitert ein Step, rollt das Skript selbstständig zurück.
+            Scheitert ein Schritt, rollt das Skript selbstständig zurück.
           </p>
         </article>
         <article class="card">
@@ -592,8 +592,8 @@
         <p>
           Auf Wunsch sitzt zwischen Builder und Reviewer ein Quality Gate: Der Orchestrator
           schiebt den Stand auf einen Wegwerf-Branch, lässt Jenkins darauf sein eigenes Gate
-          rechnen und gibt die Befunde zuerst an den Builder zurück. Das Gate fährt Linter und
-          Tests, misst die Abdeckung des neuen Codes und hält der Änderung nur vor, was sie
+          laufen und gibt die Befunde zuerst an den Builder zurück. Das Gate führt Linter und
+          Tests aus, misst die Abdeckung des neuen Codes und hält der Änderung nur vor, was sie
           selbst hinzugefügt hat, nicht den Altbestand. Eine eigene Prüfung fängt geschwächte
           Tests ab: gelöschte Testfälle, neue Skips, weniger Assertions oder erwartete Werte,
           die still an die Ausgabe angepasst wurden. Am Ende steht immer
@@ -705,8 +705,8 @@
             Test führt es aus. Ihre Builds laufen deshalb auf einem eigenen Jenkins-Agent in der
             Box statt neben dem Deploy-Schlüssel auf cicdbox0. Ein Label allein wäre nur eine
             Bitte, denn jeder Branch bringt sein eigenes Jenkinsfile mit. Zur Grenze machen es
-            erst drei Einstellungen zusammen: Job-Beschränkungen an jedem Knoten, ein
-            Label-Modus für die Box und Credentials, die auf ihren Ordner beschränkt sind.
+            erst drei Einstellungen zusammen: Job Restrictions an jedem Knoten, die
+            Box im Modus „nur Jobs mit passendem Label“ und Credentials, die auf ihren Ordner beschränkt sind.
             Auch das Image des Agents ist ein eigenes: Rust, Node und Tauris Build-Pakete samt
             Browser-Engine liegen nur dort, nicht neben dem Deploy-Schlüssel.
           </p>
@@ -717,7 +717,7 @@
             Agents und ihre Builds nutzen einen eigenen GitHub-Token statt meines, der auch das
             Homelab-Repository erreicht. Der Jenkins-Agent läuft ohne Capabilities, mit festen
             Limits und unter einer anderen uid als die Agents, die sein Secret nicht lesen
-            können. Der Preis des Tokens: Den Pflicht-Status am Pull Request setzt Jenkins mit
+            können. Der Preis des Tokens: Den vorgeschriebenen Status-Check am Pull Request setzt Jenkins mit
             einem Token, den auch die Agents haben. Er beweist also, dass ein Status gesetzt
             wurde, nicht wer ihn gesetzt hat. Den Pull Request lese deshalb ich.
           </p>
@@ -949,7 +949,7 @@
             deshalb dieselbe Behandlung wie MegaLinter: Er läuft auf lint0, ohne Credential, und
             bekommt immer nur ein Objekt hinein: eine Image-Referenz, ein Image-Archiv oder den
             Paket-Snapshot eines Hosts. Auf die Hosts selbst kommt er nie; sie liefern über SSH
-            nur ihre dpkg-Datenbank. Das Image ist per Digest fixiert, und bevor ein Update
+            nur ihre dpkg-Datenbank. Das Image ist per Digest festgelegt, und bevor ein Update
             gemergt wird, prüft cosign, dass Trivys eigener Release-Workflow es signiert hat.
           </p>
         </article>
