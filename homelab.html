@@ -84,8 +84,8 @@
           einer VM, in der die Coding-Agents Claude Code und pi arbeiten. Sie steht bewusst nicht als weitere VM auf dem NAS, denn ein Agent mit Shell führt Befehle aus, die niemand
           vorher gelesen hat. Füllt einer die Platte, frisst Speicher oder löscht das Falsche, trifft es auf eigener Hardware nur seine VM, nicht den Pool mit den Daten und nicht
           die Dienste daneben. Gesteuert werden die Sessions mit <strong>herdr</strong>, einem
-          Terminal-Workspace für Coding-Agents: Sie laufen in der VM, und ich hänge mich vom
-          Desktop aus an und wieder ab. Wie die Agents dort arbeiten und was sie erreichen
+          Terminal-Workspace für Coding-Agents: Sie laufen in der VM, und ich verbinde mich vom
+          Desktop aus und trenne mich wieder. Wie die Agents dort arbeiten und was sie erreichen
           dürfen, steht unter <a href="#agents">Agents in der Box</a>.
         </p>
         <p>
@@ -392,7 +392,7 @@
           <p class="card__text">
             Es gibt keine öffentliche Registrierung. Neue Konten entstehen über einmalige
             Einladungslinks, deren Flow die Gruppe festlegt; Gäste sehen nur Jellyfin und
-            die Bücher-Apps. Ob die Anmeldung wirklich bereit ist, prüft eine Probe auf den
+            die Bücher-Apps. Ob die Anmeldung wirklich bereit ist, prüft ein Health-Check auf den
             Readiness-Endpunkt, der auch die Datenbank einschließt.
           </p>
         </article>
@@ -593,7 +593,7 @@
           Auf Wunsch sitzt zwischen Builder und Reviewer ein Quality Gate: Der Orchestrator
           schiebt den Stand auf einen Wegwerf-Branch, lässt Jenkins darauf sein eigenes Gate
           laufen und gibt die Befunde zuerst an den Builder zurück. Das Gate führt Linter und
-          Tests aus, misst die Abdeckung des neuen Codes und hält der Änderung nur vor, was sie
+          Tests aus, misst die Testabdeckung des neuen Codes und hält der Änderung nur vor, was sie
           selbst hinzugefügt hat, nicht den Altbestand. Eine eigene Prüfung fängt geschwächte
           Tests ab: gelöschte Testfälle, neue Skips, weniger Assertions oder erwartete Werte,
           die still an die Ausgabe angepasst wurden. Am Ende steht immer
@@ -699,7 +699,7 @@
           </p>
         </article>
         <article class="card">
-          <h3>Fremder Code baut in der Box</h3>
+          <h3>Fremde Builds in der Box</h3>
           <p class="card__text">
             Was die Agents schreiben, ist so wenig vertrauenswürdig wie sie selbst, und jeder
             Test führt es aus. Ihre Builds laufen deshalb auf einem eigenen Jenkins-Agent in der
