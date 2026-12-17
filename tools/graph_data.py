@@ -1,7 +1,8 @@
 """Der Themengraph aus dem Obsidian-Zettelkasten, als Abschnitt fuer lektuere.html.
 
 Abgebildet wird der Teilgraph um [[Informatik]]: alle Konzeptnotizen, die auf die
-Hauptnode verweisen, plus die Buchnotizen, die ihrerseits auf ein Thema zeigen.
+Hauptnode verweisen, plus die Buchnotizen, die ihrerseits auf ein Thema zeigen
+und laut on_shelf() auf der Seite stehen.
 Buchnotizen ohne Themenlink bleiben aussen vor - sie haengen im Vault nur am Hub
 und waeren im Bild 50 bedeutungslose Blaetter; ihr Platz ist die Bücherliste.
 
@@ -30,6 +31,17 @@ LABELS = {
     "Continuous Delivery with Docker and Jenkins - Rafal Leszko":
         "Continuous Delivery with Docker and Jenkins",
 }
+
+# Lesestatus, mit dem ein Buch auf der Lektuere-Seite steht, in der Buecherliste
+# wie im Graphen. Auch ein angefangenes, nicht zu Ende gelesenes Buch zaehlt;
+# #will-lesen nicht.
+SHELVED_TAGS = ("#gelesen", "#aktuell-lesend", "#nicht-fertig-gelesen")
+
+
+def on_shelf(note_body):
+    """True, wenn der Notiztext (ohne Frontmatter) einen Tag aus SHELVED_TAGS traegt."""
+    return any(tag in note_body for tag in SHELVED_TAGS)
+
 
 # Bildanhaenge sind im Vault Linkziele wie jedes andere, aber keine Notizen.
 ATTACHMENT = re.compile(r'\.(png|jpe?g|gif|webp|svg|pdf)$', re.I)
@@ -67,7 +79,8 @@ def build(notes):
     def targets(key):
         return {t.strip() for t in LINK.findall(bodies[key])} - HUBS - {key}
 
-    bridges = {k for k in books if targets(k) & concepts}
+    shelved = {k for k in books if on_shelf(bodies[k])}
+    bridges = {k for k in shelved if targets(k) & concepts}
     nodes = concepts | bridges
 
     edges = sorted({(k, t) for k in nodes for t in targets(k) if t in nodes})
@@ -78,7 +91,7 @@ def build(notes):
         print(f"unaufgeloeste Linkziele (nicht im Graphen): {unresolved}",
               file=sys.stderr)
 
-    dropped = sorted(k for k in books - bridges if targets(k) - set(notes) or
+    dropped = sorted(k for k in shelved - bridges if targets(k) - set(notes) or
                      targets(k) & set(notes))
     if dropped:
         print(f"Buchnotizen mit Links, aber ohne Themenbezug: {dropped}",

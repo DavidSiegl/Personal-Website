@@ -18,7 +18,7 @@ Build-Schritt und ohne Abhängigkeiten. Lokal ansehen mit `xdg-open index.html`.
 `lektuere.html` wird nicht von Hand gepflegt, sondern aus dem Obsidian-Zettelkasten
 unter `~/Documents/Zettelkasten` erzeugt. Aufgenommen wird jede Notiz, die auf
 `[[Informatik]]` verweist und `#gelesen`, `#aktuell-lesend` oder
-`#nicht-fertig-gelesen` trägt (`SHELVED_TAGS` im Skript).
+`#nicht-fertig-gelesen` trägt (`SHELVED_TAGS` in `tools/graph_data.py`).
 
     python3 tools/build-lektuere.py
 
@@ -31,7 +31,8 @@ unter den Tisch.
 
 Unter der Bücherliste steht der Teilgraph um `[[Informatik]]`: alle Konzeptnotizen,
 die auf die Hauptnode verweisen, plus die Buchnotizen, die ihrerseits auf ein Thema
-zeigen. `tools/graph_data.py` liefert ihn als Abschnitt, `build-lektuere.py` setzt
+zeigen und nach derselben Tag-Regel wie die Bücherliste auf der Seite stehen.
+`tools/graph_data.py` liefert ihn als Abschnitt, `build-lektuere.py` setzt
 ihn ein – ein eigener Aufruf ist nicht nötig.
 
 Buchnotizen ohne Themenlink bleiben draußen: rund fünfzig davon hängen im Vault nur
