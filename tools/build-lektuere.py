@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Erzeugt lektuere.html im Projektwurzelverzeichnis aus dem Obsidian-Zettelkasten.
 
-Aufgenommen wird jede Notiz, die auf [[Informatik]] verweist und #gelesen trägt.
+Aufgenommen wird jede Notiz, die auf [[Informatik]] verweist und einen der Tags
+in SHELVED_TAGS trägt.
 Die Gruppierung in GROUPS ist Handarbeit: Titel, die dort fehlen, landen sichtbar
 unter "Weitere" und werden auf stderr gemeldet, statt still zu verschwinden.
 
@@ -16,6 +17,10 @@ import graph_data
 
 VAULT = pathlib.Path.home() / "Documents/Zettelkasten"
 OUT = pathlib.Path(__file__).resolve().parent.parent / "lektuere.html"
+
+# Lesestatus, mit dem ein Buch auf der Seite steht. Auch ein angefangenes,
+# nicht zu Ende gelesenes Buch zählt; #will-lesen nicht.
+SHELVED_TAGS = ("#gelesen", "#aktuell-lesend", "#nicht-fertig-gelesen")
 
 GROUPS = [
     ("Handwerk & Programmierung",
@@ -68,8 +73,7 @@ def load():
             continue
         body = txt[end + 4:]
         informatik = "[[Informatik]]" in body
-        reading = "#aktuell-lesend" in body
-        if not informatik or not (reading or "#gelesen" in body):
+        if not informatik or not any(tag in body for tag in SHELVED_TAGS):
             continue
         fm = {}
         for line in txt[3:end].splitlines():
@@ -78,7 +82,6 @@ def load():
                 fm[m.group(1)] = clean(m.group(2))
         books.append({
             "key": p.stem,
-            "reading": reading,
             "title": TITLE_FIX.get(p.stem, clean(fm.get("title") or p.stem)),
             "subtitle": clean(fm.get("subtitle", "")),
             "authors": AUTHOR_FIX.get(fm.get("authors", ""), fm.get("authors") or fm.get("author", "")).replace(",", ", "),

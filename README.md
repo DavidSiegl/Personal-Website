@@ -17,7 +17,8 @@ Build-Schritt und ohne Abhängigkeiten. Lokal ansehen mit `xdg-open index.html`.
 
 `lektuere.html` wird nicht von Hand gepflegt, sondern aus dem Obsidian-Zettelkasten
 unter `~/Documents/Zettelkasten` erzeugt. Aufgenommen wird jede Notiz, die auf
-`[[Informatik]]` verweist und `#gelesen` oder `#aktuell-lesend` trägt.
+`[[Informatik]]` verweist und `#gelesen`, `#aktuell-lesend` oder
+`#nicht-fertig-gelesen` trägt (`SHELVED_TAGS` im Skript).
 
     python3 tools/build-lektuere.py
 
